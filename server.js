@@ -5,15 +5,19 @@ const mqtt = require("mqtt");
 const { Pool } = require("pg"); // Thêm thư viện PostgreSQL
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 // CẤU HÌNH KẾT NỐI POSTGRESQL
-const pool = new Pool({
-    user: "postgres",         // Giữ nguyên tài khoản mặc định này
-    host: "localhost",        // Chạy trên máy tính của bạn
-    database: "noise_db",     // Tên database bạn vừa tạo
-    password: "1",       // THAY BẰNG MẬT KHẨU bạn đặt lúc cài đặt PostgreSQL
-    port: 5432,               // Cổng mặc định
-});
+const pool = process.env.DATABASE_URL
+    ? new Pool({
+        connectionString: process.env.DATABASE_URL
+    })
+    : new Pool({
+        user: "postgres",
+        host: "localhost",
+        database: "noise_db",
+        password: "1",
+        port: 5432
+    });
 
 // Kiểm tra bắt tay kết nối
 pool.connect((err, client, release) => {
@@ -318,8 +322,6 @@ app.post("/api/save-measurement", async (req, res) => {
 });
 // ==========================================================
 
-app.listen(PORT, () => {
-
-    console.log(`Server running at http://localhost:${PORT}`);
-
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
