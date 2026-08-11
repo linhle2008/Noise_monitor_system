@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noise Monitoring System - History</title>
+
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div>
+                <h1>📊 Measurement History</h1>
+                <p>Noise Monitoring System (ISO 9612)</p>
+            </div>
+
+            <button class="back-btn"
+                onclick="location.href='index.html'">
+                ⬅ Back to Measurement
+            </button>
+
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Companies</h3>
+                <h2 id="totalCompanies">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Average LEX,8h</h3>
+                <h2 id="averageLex">0 dBA</h2>
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search company..."
+                onkeyup="searchCompany()">
+
+        </div>
+
+        <!-- HISTORY TABLE -->
+
+        <div class="table-container">
+
+            <table id="historyTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+
+                        <th>Company</th>
+
+                        <th>Date</th>
+
+                        <th>LEX,8h</th>
+
+                        <th>Total Tasks</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================== -->
+    <!-- DETAIL POPUP -->
+    <!-- ===================== -->
+
+    <div id="detailModal" class="modal">
+
+        <div class="modal-content">
+
+            <span
+                class="close"
+                onclick="closeModal()">&times;</span>
+
+            <h2>Measurement Detail</h2>
+
+            <hr>
+
+            <p>
+
+                <strong>Company :</strong>
+
+                <span id="detailCompany"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Date :</strong>
+
+                <span id="detailDate"></span>
+
+            </p>
+
+            <p>
+
+                <strong>LEX,8h :</strong>
+
+                <span id="detailLex"></span>
+
+            </p>
+
+            <br>
+
+            <table id="detailTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Task</th>
+
+                        <th>LAeq</th>
+
+                        <th>Exposure (h)</th>
+
+                        <th>Contribution (%)</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="history.js"></script>
+
+</body>
+
+</html>
