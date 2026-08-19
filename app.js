@@ -1,6 +1,6 @@
 let taskData = [];
 let taskList = ["Grinding", "Welding", "Assembly"];
-
+let isStartingNewMeasurement = false; // mới thêm 
 // Biến toàn cục dùng để quản lý bộ đếm thời gian ảo (chỉ để nhìn trực quan)
 let visualTimer = null; 
 
@@ -26,7 +26,7 @@ async function sendStartToServer(duration) {
 function startMeasurement() {
     let measurementTime = parseInt(document.getElementById("measurementDuration").value);
     let remaining = measurementTime;
-
+      isStartingNewMeasurement = true; // mới thêm 
     // Gọi hàm gửi dữ liệu lên Server trung gian của bạn
     sendStartToServer(measurementTime);
 
@@ -180,12 +180,12 @@ async function checkMeasurementStatus() {
 if (status === "RUNNING") {
 
     currentUIStatus.innerText = "RUNNING";
-
+     isStartingNewMeasurement = false; // mới thêm
 }
 else if (status === "READY") {
 
     // Nếu trước đó đang RUNNING thì nghĩa là ESP vừa đo xong
-    if (currentUIStatus.innerText === "RUNNING") {
+    if (currentUIStatus.innerText === "RUNNING"&& !isStartingNewMeasurement) {
 
         const laeqResponse = await fetch("/api/get-laeq");
         const laeqData = await laeqResponse.json();
@@ -196,7 +196,7 @@ else if (status === "READY") {
             finishMeasurement(realNoiseFromESP);
         } 
 
-    } else {
+    } else  if (!isStartingNewMeasurement) {
 
         currentUIStatus.innerText = "READY";
 
